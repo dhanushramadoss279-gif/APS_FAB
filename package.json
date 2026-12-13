@@ -1,0 +1,29 @@
+{
+  "name": "aps-fabrication-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "APS Fabrication website with quotation API and bilingual (English/Tamil) enquiry chatbot",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "images": "node scripts/build-images.mjs",
+    "gallery": "node scripts/build-gallery.mjs",
+    "build": "node scripts/build-images.mjs && node scripts/build-gallery.mjs",
+    "enquiries": "node scripts/list-enquiries.mjs",
+    "seo": "node scripts/seo.mjs",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "compression": "^1.8.2",
+    "express": "^4.22.3",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

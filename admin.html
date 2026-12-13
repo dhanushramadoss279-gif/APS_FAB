@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enquiries · APS Fabrication</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon-32.png">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+<meta name="aps:api-base" content="">
+</head>
+<body class="admin">
+<header class="admin__head">
+  <img src="/assets/img/logo-light.webp" alt="APS Fabrication" width="733" height="124">
+  <h1>Customer enquiries</h1>
+  <button class="link-btn" type="button" id="logout" hidden>Sign out</button>
+</header>
+
+<main class="admin__main">
+  <form id="login" class="admin__login">
+    <label for="token">Admin token</label>
+    <input id="token" type="password" autocomplete="current-password" required placeholder="ADMIN_TOKEN from the server's .env">
+    <button class="btn btn--gold" type="submit"><span>Open enquiries</span></button>
+    <p class="admin__msg" id="login-msg" role="alert"></p>
+  </form>
+
+  <section id="board" hidden>
+    <div class="admin__bar">
+      <label>Status
+        <select id="filter-status"><option value="">All</option></select>
+      </label>
+      <span id="count"></span>
+      <button class="btn btn--line" type="button" id="refresh"><span>Refresh</span></button>
+      <button class="btn btn--line" type="button" id="export"><span>Export CSV</span></button>
+    </div>
+    <p class="admin__msg" id="board-msg" role="status"></p>
+    <div class="admin__list" id="list"></div>
+    <button class="btn btn--ghost" type="button" id="more" hidden><span>Load more</span></button>
+  </section>
+</main>
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>
